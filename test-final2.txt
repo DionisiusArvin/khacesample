@@ -1,0 +1,25 @@
+﻿
+   PASS  Tests\Unit\ExampleTest
+  Ô£ô that true is tÔÇª 0.01s  
+
+   PASS  Tests\Feature\AuthTest
+  Ô£ô user can regisÔÇª 1.58s  
+  Ô£ô user can login  0.03s  
+  Ô£ô login fails wiÔÇª 0.23s  
+
+   PASS  Tests\Feature\ExampleTest
+  Ô£ô the applicatioÔÇª 0.04s  
+
+   PASS  Tests\Feature\MenuTest
+  Ô£ô can list menuÔÇª  0.05s  
+  Ô£ô admin can creaÔÇª 0.03s  
+  Ô£ô non admin cannÔÇª 0.03s  
+
+   PASS  Tests\Feature\ReservationTest
+  Ô£ô can create resÔÇª 0.09s  
+  Ô£ô double bookingÔÇª 0.06s  
+  Ô£ô can cancel resÔÇª 0.05s  
+
+  Tests:    11 passed (34 assertions)
+  Duration: 2.66s
+

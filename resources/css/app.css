@@ -1,0 +1,46 @@
+/* ===========================
+   KHACE - Main CSS Entry
+   =========================== */
+
+/* Design Tokens */
+@import './variables.css';
+
+/* Base / Reset */
+@import './base.css';
+
+/* Components */
+@import './components/navbar.css';
+@import './components/hero.css';
+@import './components/menu-card.css';
+@import './components/floor-plan.css';
+@import './components/booking-wizard.css';
+@import './components/cart-drawer.css';
+@import './components/sections.css';
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--color-accent-glow);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(233, 69, 96, 0);
+    }
+}

@@ -1,0 +1,8 @@
+﻿
+  GET|HEAD   api/my-reservations ReservationController@myResÔÇª
+  POST       api/reservations ReservationControllerÔÇª
+  GET|HEAD   api/reservations/{bookingCode} ReservÔÇª
+  POST       api/reservations/{reservation}/cancel RÔÇª
+
+       Showing [4] routes
+

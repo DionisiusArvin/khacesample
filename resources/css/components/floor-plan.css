@@ -1,0 +1,240 @@
+/* ===========================
+   Floor Plan (SVG) Component
+   =========================== */
+.floor-plan-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-6);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+.floor-plan-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.floor-plan-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.floor-plan-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+}
+
+.floor-plan-legend-dot.available {
+    background: var(--color-green);
+}
+
+.floor-plan-legend-dot.processing {
+    background: var(--color-accent);
+}
+
+.floor-plan-legend-dot.occupied {
+    background: var(--color-danger);
+}
+
+.floor-plan-legend-dot.selected {
+    background: var(--color-info);
+}
+
+/* SVG Floor Plan */
+.floor-plan-svg-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #f0ece5;
+    border: 1px solid var(--color-border);
+}
+
+.floor-plan-svg-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* SVG Table Styles */
+.floor-plan-svg-wrapper .table-group {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.floor-plan-svg-wrapper .table-group:hover .table-shape {
+    filter: brightness(1.15);
+}
+
+.floor-plan-svg-wrapper .table-shape {
+    transition: all var(--transition-fast);
+    stroke: rgba(0, 0, 0, 0.1);
+    stroke-width: 1;
+}
+
+.floor-plan-svg-wrapper .table-shape.available {
+    fill: var(--color-green);
+    fill-opacity: 0.8;
+}
+
+.floor-plan-svg-wrapper .table-shape.processing {
+    fill: var(--color-accent);
+    fill-opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.floor-plan-svg-wrapper .table-shape.occupied {
+    fill: var(--color-danger);
+    fill-opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.floor-plan-svg-wrapper .table-shape.selected {
+    fill: var(--color-info);
+    fill-opacity: 0.9;
+    stroke: #1a5276;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 10px rgba(41, 128, 185, 0.5));
+}
+
+.floor-plan-svg-wrapper .table-label {
+    fill: white;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+.floor-plan-svg-wrapper .table-capacity {
+    fill: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-body);
+    font-size: 9px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+
+/* Fixtures */
+.floor-plan-svg-wrapper .fixture {
+    fill: var(--color-brown);
+    fill-opacity: 0.15;
+}
+
+.floor-plan-svg-wrapper .fixture-label {
+    fill: var(--color-brown);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.floor-plan-svg-wrapper .wall {
+    fill: none;
+    stroke: var(--color-brown-light);
+    stroke-width: 2;
+}
+
+/* Table Info Tooltip */
+.floor-plan-tooltip {
+    position: absolute;
+    padding: var(--space-3) var(--space-4);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    white-space: nowrap;
+}
+
+.floor-plan-tooltip.visible {
+    opacity: 1;
+}
+
+.floor-plan-tooltip-title {
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+}
+
+.floor-plan-tooltip-capacity {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+/* Selected Table Info Panel */
+.selected-table-info {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    background: rgba(41, 128, 185, 0.08);
+    border: 1px solid rgba(41, 128, 185, 0.2);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.selected-table-info-text {
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+}
+
+.selected-table-info-text strong {
+    color: var(--color-info);
+}
+
+/* Zoom controls mobile */
+.floor-plan-zoom-controls {
+    display: none;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.floor-plan-zoom-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: white;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+    transition: all var(--transition-fast);
+}
+
+.floor-plan-zoom-btn:hover {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-hover);
+}
+
+@media (max-width: 640px) {
+    .floor-plan-zoom-controls {
+        display: flex;
+    }
+
+    .floor-plan-legend {
+        gap: var(--space-3);
+    }
+}

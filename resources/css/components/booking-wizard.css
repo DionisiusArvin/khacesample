@@ -1,0 +1,417 @@
+/* ===========================
+   Booking Wizard Component
+   =========================== */
+.booking-wizard {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-8) 0;
+}
+
+/* Step Indicator */
+.booking-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-12);
+}
+
+.booking-step-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.booking-step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    transition: all var(--transition-base);
+    border: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    background: transparent;
+}
+
+.booking-step-item.active .booking-step-number {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: white;
+    box-shadow: 0 4px 15px rgba(46, 107, 62, 0.3);
+}
+
+.booking-step-item.completed .booking-step-number {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: white;
+}
+
+.booking-step-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.booking-step-item.active .booking-step-label {
+    color: var(--color-green-dark);
+}
+
+.booking-step-item.completed .booking-step-label {
+    color: var(--color-green);
+}
+
+.booking-step-connector {
+    width: 40px;
+    height: 2px;
+    background: var(--color-border);
+    transition: background var(--transition-base);
+}
+
+.booking-step-connector.completed {
+    background: var(--color-green);
+}
+
+/* Step Content */
+.booking-step-content {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+}
+
+.booking-step-title {
+    font-size: var(--text-2xl);
+    font-family: var(--font-heading);
+    margin-bottom: var(--space-2);
+}
+
+.booking-step-desc {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+}
+
+/* Time Slot Picker */
+.time-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.time-slot {
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-body);
+}
+
+.time-slot:hover:not(.disabled) {
+    border-color: var(--color-green);
+    color: var(--color-green);
+}
+
+.time-slot.active {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: white;
+}
+
+.time-slot.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Duration Selector */
+.duration-selector {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.duration-option {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-body);
+}
+
+.duration-option:hover {
+    border-color: var(--color-green);
+}
+
+.duration-option.active {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: white;
+}
+
+/* Calendar */
+.calendar {
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.calendar-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.calendar-nav {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: var(--space-2);
+    font-size: var(--text-lg);
+    transition: color var(--transition-fast);
+}
+
+.calendar-nav:hover {
+    color: var(--color-green);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-1);
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    padding: var(--space-2);
+}
+
+.calendar-day {
+    text-align: center;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--color-text-secondary);
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+}
+
+.calendar-day:hover:not(.disabled):not(.empty) {
+    background: rgba(46, 107, 62, 0.1);
+    color: var(--color-green);
+}
+
+.calendar-day.active {
+    background: var(--color-green);
+    color: white;
+}
+
+.calendar-day.today {
+    border: 1px solid var(--color-green);
+}
+
+.calendar-day.disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+/* Booking Actions */
+.booking-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Summary / Checkout */
+.booking-summary {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.booking-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.booking-summary-row:last-child {
+    border-bottom: none;
+    padding-top: var(--space-4);
+    font-weight: 700;
+    font-size: var(--text-lg);
+}
+
+.booking-summary-label {
+    color: var(--color-text-secondary);
+}
+
+.booking-summary-value {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+}
+
+.booking-summary-total {
+    color: var(--color-green-dark);
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.payment-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--color-bg-input);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.payment-method:hover {
+    border-color: var(--color-green);
+}
+
+.payment-method.active {
+    border-color: var(--color-green);
+    background: rgba(46, 107, 62, 0.06);
+}
+
+.payment-method-name {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+.payment-method.active .payment-method-name {
+    color: var(--color-green);
+}
+
+/* Confirmation Modal */
+.booking-confirmation {
+    text-align: center;
+    padding: var(--space-8);
+}
+
+.booking-confirmation-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-6);
+    background: rgba(46, 107, 62, 0.1);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-4xl);
+    animation: confirmPop 0.5s ease;
+}
+
+@keyframes confirmPop {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.booking-confirmation h3 {
+    margin-bottom: var(--space-2);
+}
+
+.booking-confirmation p {
+    max-width: 400px;
+    margin: 0 auto var(--space-6);
+}
+
+.booking-qr {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto var(--space-6);
+    background: white;
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+}
+
+@media (max-width: 640px) {
+    .booking-steps {
+        gap: 0;
+    }
+
+    .booking-step-label {
+        display: none;
+    }
+
+    .booking-step-connector {
+        width: 24px;
+    }
+
+    .time-slot-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-step-content {
+        padding: var(--space-5);
+    }
+}

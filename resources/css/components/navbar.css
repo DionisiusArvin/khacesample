@@ -1,0 +1,324 @@
+/* ===========================
+   Navbar Component
+   =========================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--navbar-height);
+    transition: all var(--transition-base);
+}
+
+.navbar.transparent {
+    background: transparent;
+}
+
+.navbar.transparent .navbar-logo-text {
+    color: white;
+}
+
+.navbar.transparent .navbar-links a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar.transparent .navbar-links a:hover,
+.navbar.transparent .navbar-links a.active {
+    color: white;
+}
+
+.navbar.transparent .navbar-cart {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar.transparent .navbar-cart:hover {
+    color: white;
+}
+
+.navbar.transparent .btn-secondary {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.navbar.transparent .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+.navbar.transparent .navbar-hamburger span {
+    background: white;
+}
+
+.navbar.solid {
+    background: rgba(253, 106, 2, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.navbar.solid .navbar-logo-text {
+    color: white;
+}
+
+.navbar.solid .navbar-links a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar.solid .navbar-links a:hover,
+.navbar.solid .navbar-links a.active {
+    color: white;
+}
+
+.navbar.solid .navbar-links a.active::after {
+    background: white;
+}
+
+.navbar.solid .navbar-cart {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar.solid .navbar-cart:hover {
+    color: white;
+}
+
+.navbar.solid .navbar-hamburger span {
+    background: white;
+}
+
+.navbar.solid .btn-secondary {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.navbar.solid .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+}
+
+/* Logo */
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-text-primary);
+    z-index: 1001;
+}
+
+.navbar-logo-img {
+    height: 42px;
+    width: auto;
+}
+
+.navbar-logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-green-dark);
+    transition: color var(--transition-base);
+}
+
+/* Nav Links */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    list-style: none;
+}
+
+.navbar-links a {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+    color: var(--color-green);
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-green);
+    border-radius: 1px;
+}
+
+.navbar-cta {
+    padding: var(--space-2) var(--space-5) !important;
+    background: var(--color-green) !important;
+    color: white !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    transition: all var(--transition-base) !important;
+}
+
+.navbar-cta:hover {
+    background: var(--color-green-dark) !important;
+    box-shadow: 0 4px 15px rgba(46, 107, 62, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+/* Nav Actions */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.navbar-cart {
+    position: relative;
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: var(--text-xl);
+    transition: color var(--transition-fast);
+    padding: var(--space-2);
+}
+
+.navbar-cart:hover {
+    color: var(--color-green);
+}
+
+.navbar-cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    background: var(--color-accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hamburger */
+.navbar-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    z-index: 1001;
+}
+
+.navbar-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text-primary);
+    transition: all var(--transition-base);
+    border-radius: 1px;
+}
+
+.navbar-hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar-hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Menu */
+.navbar-mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    padding: calc(var(--navbar-height) + var(--space-8)) var(--space-6) var(--space-8);
+    transition: right var(--transition-base);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.navbar-mobile-menu.open {
+    right: 0;
+}
+
+.navbar-mobile-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.navbar-mobile-menu a {
+    display: block;
+    padding: var(--space-4) var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.navbar-mobile-menu a:hover,
+.navbar-mobile-menu a.active {
+    background: rgba(46, 107, 62, 0.06);
+    color: var(--color-green);
+}
+
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--color-overlay);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.mobile-overlay.open {
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-hamburger {
+        display: flex;
+    }
+
+    .navbar-mobile-menu {
+        display: block;
+    }
+
+    .mobile-overlay {
+        display: block;
+    }
+}
